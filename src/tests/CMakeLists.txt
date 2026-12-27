@@ -78,6 +78,13 @@ if(OPENQMC_BUILD_CABI)
 	target_compile_definitions(tests PRIVATE OQMC_CABI_SAMPLER_${OPENQMC_CABI_SAMPLER})
 endif()
 
+# Add tools tests
+
+if(OPENQMC_BUILD_TOOLS)
+	target_sources(tests PRIVATE frequency.cpp)
+	target_link_libraries(tests PRIVATE tools)
+endif()
+
 # Register tests with CTest
 
 include(GoogleTest)
